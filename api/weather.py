@@ -1,5 +1,7 @@
+import configparser
 import datetime
 import os
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import requests
@@ -9,9 +11,13 @@ from flask import Flask, Response, render_template
 load_dotenv(find_dotenv())
 app = Flask(__name__)
 KEY = os.getenv("OPENWEATHERMAP")
-LAT, LON = 53.35, 6.26
-CITY = "Dublin, IE"
-TZ = ZoneInfo("Europe/Dublin")
+
+CONFIG = configparser.ConfigParser()
+CONFIG.read(Path(__file__).with_name("config.ini"))
+LAT = CONFIG.getfloat("location", "lat")
+LON = CONFIG.getfloat("location", "lon")
+CITY = CONFIG.get("location", "city")
+TZ = ZoneInfo(CONFIG.get("timezone", "sys"))
 BASE = "https://api.openweathermap.org/data/2.5"
 ONECALL = "https://api.openweathermap.org/data/3.0/onecall"
 
