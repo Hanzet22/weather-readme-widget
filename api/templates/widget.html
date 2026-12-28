@@ -52,6 +52,6 @@
   {% if alert %}
   <text x="16" y="151" font-size="11" fill="#d97706">⚠ {{alert}}</text>
   {% else %}
-  <text class="secondary" x="16" y="151" font-size="11">{{'Nighttime' if night else 'Daytime'}} in Dublin · Local time</text>
+  <text class="secondary" x="16" y="151" font-size="11">{{'Nighttime' if night else 'Daytime'}} in {{city}} · Local time</text>
   {% endif %}
 </svg>
